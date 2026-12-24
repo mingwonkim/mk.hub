@@ -1514,7 +1514,7 @@ html.mk-arrival-hold body>:not(#briefArrival){visibility:hidden!important}
 @media(max-width:767px){.memo-document-top>span:last-child{display:none}.memo-document-save{flex-direction:column;align-items:stretch}.memo-document-save button{flex:1}.memo-sketch-heading{font-size:8px;letter-spacing:0}#memoEditor{padding:22px 18px}}
 </style>
 <link rel="stylesheet" href="vault-client.css?v=1016t">
-<link rel="stylesheet" href="scene/scene.css?v=1016t">
+<link rel="stylesheet" href="scene/scene.css?v=1224a">
 <link rel="stylesheet" href="scene/rooms.css?v=1016t"><!-- 저장고 방: 사이드바·카드 그리드(영어 UI) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
@@ -1523,7 +1523,7 @@ html.mk-arrival-hold body>:not(#briefArrival){visibility:hidden!important}
 <script src="vault-client.js?v=1016t" defer></script>
 </head>
 <body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
-<script src="scene/scene.js?v=1016t"></script><!-- 첫 화면(인트로·도시·서재) + 해시 라우터: 본문 맨 앞에서 바로 실행(무거운 옛 스크립트보다 먼저), vault-client보다 먼저 -->
+<script src="scene/scene.js?v=1224a"></script><!-- 첫 화면(인트로·도시·서재) + 해시 라우터: 본문 맨 앞에서 바로 실행(무거운 옛 스크립트보다 먼저), vault-client보다 먼저 -->
 
 <!-- MK Motion: 마우스 글로우 (blackFadeOverlay보다 먼저 → 동일 z-index에서 아래에 깔림) -->
 <div id="mkGlow" aria-hidden="true"></div>
@@ -1546,7 +1546,7 @@ html.mk-arrival-hold body>:not(#briefArrival){visibility:hidden!important}
     if(entrance.open)entrance.close();document.dispatchEvent(new CustomEvent('mk:introend'));
   };
   entrance.addEventListener('cancel',function(e){e.preventDefault();window.mkFinishArrival();});
-  // 비둘기 입장은 끔: 첫 화면은 scene/scene.js(looin labs 로고 → 비행선 도시, 모닝 브리프는 드론이 배달)
+  // 비둘기 입장은 끔: 첫 화면은 scene/scene.js(olv.is 로고 → 비행선 도시, 모닝 브리프는 드론이 배달)
 })();
 </script>
 

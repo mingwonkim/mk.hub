@@ -1,23 +1,9 @@
-/* 민권.com 첫 화면: 다크 인트로(looin labs 로고) → 비행선 도시 장면 → (잠금 해제) 서재. 각 칸은 MK.HUB 기존 페이지를 그대로 엶 */
+/* 민권.com 첫 화면: 다크 인트로(olv.is 로고) → 비행선 도시 장면 → (잠금 해제) 서재. 각 칸은 MK.HUB 기존 페이지를 그대로 엶 */
 html.mk-layer-open, html.mk-layer-open body { overflow: hidden; }
 .mk-layer *, .mk-intro * { max-width: none !important; } /* MK.HUB 모바일 전역 *{max-width:100%!important} 해제 — 무대는 화면보다 넓어야 함 */
 .mk-layer { position: fixed; inset: 0; z-index: 9000; overflow: hidden; background: #1a1220; display: none; }
 .mk-layer.on { display: block; }
 .mk-layer:focus { outline: none; }
-
-@keyframes lg-squash {
-  0%, 13% { transform: scale(.9, 1.14); } 15% { transform: scale(1.24, .74); } 19% { transform: scale(.95, 1.06); }
-  29% { transform: scale(1, 1); } 31% { transform: scale(1.1, .9); } 35% { transform: scale(.98, 1.02); } 39%, 100% { transform: scale(1, 1); }
-}
-@keyframes lg-nudge { 0%, 14% { transform: translateX(0); } 17% { transform: translateX(-7px) rotate(-6deg); } 24% { transform: translateX(1px) rotate(1deg); } 28%, 100% { transform: translateX(0); } }
-@keyframes lg-eye1 { 0%, 16% { transform: translate(0, 0); } 22%, 34% { transform: translate(-6px, -4px); } 40%, 54% { transform: translate(7px, 0); } 60%, 100% { transform: translate(4px, -5px); } }
-@keyframes lg-eye2 { 0%, 13% { transform: translate(0, 6px); } 20%, 34% { transform: translate(0, 0); } 40%, 54% { transform: translate(-9px, 0); } 60%, 100% { transform: translate(4px, -5px); } }
-@keyframes lg-blink { 0%, 72%, 76%, 100% { transform: scaleY(1); } 74% { transform: scaleY(.1); } }
-@keyframes lg-ding {
-  0%, 62% { transform: translateY(0) scale(1); } 64% { transform: translateY(0) scale(1.15, .85); } 68% { transform: translateY(-16px) scale(.92, 1.1); }
-  72% { transform: translateY(0) scale(1.12, .88); } 75%, 100% { transform: translateY(0) scale(1); }
-}
-
 
 #lsStudy { background: #0d1020; }
 .mk-stage { position: absolute; }
@@ -64,10 +50,11 @@ button.mk-spot { background: none; border: 0; padding: 0; cursor: pointer; }
 .mk-fan { left: 51.75%; top: 38.75%; width: .9%; height: 4.2%; border-radius: 50%; overflow: hidden; pointer-events: none; }
 .mk-fan svg { width: 100%; height: 100%; display: block; }
 .mk-hub { left: 51.83%; top: 40.16%; width: .5%; pointer-events: none; }
-/* 캐노피(흰 패러글라이더, 배경 그림에 그려져 있음) 아래 면에 인쇄된 로고 + looinlabs.com 링크 */
-.mk-print { left: 49.315%; top: 32.68%; width: 1.468%; transform: rotate(9deg); transform-origin: 0 0; color: #2b2f45; opacity: 0; transition: opacity .35s; mix-blend-mode: multiply; pointer-events: none; }
+/* 캐노피(흰 패러글라이더, 배경 그림에 그려져 있음) 아래 면에 인쇄된 로고 + olv.is 링크 */
+.mk-print { left: 49.53%; top: 32.04%; width: 1.4%; transform: rotate(13deg); transform-origin: 0 0; color: #2b2f45; opacity: 0; transition: opacity .35s; mix-blend-mode: multiply; pointer-events: none; }
 .go .mk-print { opacity: .9; }
-.mk-print svg { display: block; width: 100%; overflow: visible; }
+.mk-print svg { display: block; width: 100%; overflow: visible; stroke: currentColor; stroke-width: 9; } /* 아주 작게 찍혀서 가는 획이 사라지지 않게 */
+.mk-print .dot { color: #a3003f; fill: currentColor; } /* 흰 천 위에선 민트가 안 보여 회사 자주색 */
 .mk-canopy { left: 48.16%; top: 31.2%; width: 4.3%; height: 4.7%; border-radius: 50% 50% 40% 40%; }
 /* 살아 있는 도시(scene.js LIFE): 바람에 흐르는 구름·안개, 꺼졌다 켜지는 창, 지나가는 사람, 골목의 차 */
 .mk-off, .mk-win, .mk-walk, .mk-car, .mk-bb { pointer-events: none; }
@@ -251,29 +238,17 @@ button.mk-spot { background: none; border: 0; padding: 0; cursor: pointer; }
 .mk-pin button:focus-visible { outline: 1px solid var(--c); outline-offset: 3px; }
 @media (max-height: 640px) { .mk-pin-ring { width: 110px; } .mk-pin-title { margin: 20px 0 16px; } .mk-pin-pad { gap: 10px 22px; } }
 
-/* 인트로: 다크 배경에 looin labs 로고 애니메이션(looinlabs.com 로더와 같음) → 로고가 비행선 현수막으로 날아가 박힘 */
+/* 인트로: 다크 배경에 olv.is 로고 애니메이션(물결이 가라앉으며 글자가 맺히고 자간이 닫힘) → 로고가 비행선 현수막으로 날아가 박힘 */
 .mk-intro { position: fixed; inset: 0; z-index: 9500; background: #131313; transition: background .6s ease; display: none; }
 .mk-intro.on { display: block; }
 .mk-intro.leaving { background: transparent; }
 .mk-intro .ld-logo { position: absolute; left: 50%; top: 50%; width: min(420px, 34vw); color: #fff; translate: -50% -50%; }
 .mk-intro .mark { display: block; width: 100%; overflow: visible; transform-origin: 0 0; transition: transform .9s cubic-bezier(.7, 0, .2, 1), color .9s; }
-.mk-intro .labs { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 30px; font-weight: 700; fill: currentColor; stroke: none; }
-.mk-intro .mark * { transform-box: fill-box; animation-duration: 3.4s; animation-iteration-count: 1; animation-fill-mode: both; }
-.mk-intro .drop { animation-name: lg-drop; }
-.mk-intro .squash { transform-origin: 50% 100%; animation-name: lg-squash; }
-.mk-intro .nudge { animation-name: lg-nudge; }
-.mk-intro .eye1 { animation-name: lg-eye1; }
-.mk-intro .eye2 { animation-name: lg-eye2; }
-.mk-intro .blink { transform-origin: 50% 50%; animation-name: lg-blink; }
-.mk-intro .ding { transform-origin: 50% 100%; animation-name: lg-ding; }
-.mk-intro .labs { animation-name: lg-labs; }
-@keyframes lg-labs { 0%, 36% { opacity: 0; transform: translateY(18px); } 46%, 100% { opacity: 1; transform: none; } }
-@keyframes lg-drop {
-  0% { transform: translateY(-190px); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  14% { transform: translateY(0); animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  22% { transform: translateY(-34px); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  30%, 100% { transform: translateY(0); }
-}
+.mk-intro .mark path { animation: ls-form 1.1s ease-out calc(var(--i) * 70ms) backwards, ls-close .8s cubic-bezier(.645, .045, .355, 1) 1.5s backwards; }
+.mk-intro .mark .dot { fill: #3ffbbf; transition: fill .9s; }
+.mk-intro.leaving .mark .dot { fill: #a3003f; }
+@keyframes ls-form { from { opacity: 0; } }
+@keyframes ls-close { from { transform: translateX(calc((var(--i) - 2.5) * 11px)); } }
 
 @media (prefers-reduced-motion: reduce) {
   .mk-dr, .go .mk-courier, .go .mk-courier .body { animation: none; opacity: 1; }

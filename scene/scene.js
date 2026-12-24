@@ -1,5 +1,5 @@
-/* 민권.com 첫 화면 (looinlabs 오프닝 장면으로 "이사"):
-   다크 인트로(looin labs 로고) → 로고가 비행선 현수막에 박힘 → 도시 장면. 비행선 → MK.HUB 잠금 → 서재.
+/* 민권.com 첫 화면 (회사 오프닝 장면으로 "이사"):
+   다크 인트로(olv.is 로고) → 로고가 비행선 현수막에 박힘 → 도시 장면. 비행선 → MK.HUB 잠금 → 서재.
    그림 속 물건은 <a href="#칸"> 링크이고, 이 파일의 해시 라우터가 MK.HUB 기존 페이지(openApp 등)를 연다.
    vault-client.js보다 먼저 실행돼야 함(이메일 로그인 링크의 ?oobCode 를 vault-client가 지우기 전에 확인). */
 (() => {
@@ -7,18 +7,19 @@
   const FROM_EMAIL_LINK = /[?&]oobCode=/.test(location.search);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ink = '#2a1f30';
-  const MARK = `<svg class="mark" viewBox="-2 0 250 150" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="looin labs">
-    <line x1="7" y1="8" x2="7" y2="100"/>
-    <g class="nudge"><circle cx="60" cy="61" r="25"/><g class="eye1"><g class="blink"><circle cx="62" cy="58" r="8" fill="currentColor" stroke="none"/></g></g></g>
-    <line x1="159" y1="36" x2="159" y2="100"/>
-    <circle class="ding" cx="159" cy="14" r="8" fill="currentColor" stroke="none"/>
-    <path d="M187 36 V100 M187 100 V61 A25 25 0 0 1 237 61 V100"/>
-    <g class="drop"><g class="squash"><circle cx="106" cy="61" r="25" stroke="#ff5b2e"/><g class="eye2"><g class="blink"><circle cx="108" cy="58" r="8" fill="currentColor" stroke="none"/></g></g></g></g>
-    <text class="labs" x="0" y="148" textLength="244" lengthAdjust="spacing">LABS</text></svg>`;
-
-  // 캐노피에 인쇄된 로고: LABS 줄 없이 마크만(캐노피 면이 얇음), 마지막 프레임(두 눈이 오른쪽 위)
-  const PRINT = MARK.replace('viewBox="-2 0 250 150"', 'viewBox="-2 0 250 108"').replace(/<text[^]*?<\/text>/, '')
-    .replace('class="eye1"', 'transform="translate(4 -5)"').replace('class="eye2"', 'transform="translate(4 -5)"').replace('class="mark"', 'class="print"').replace(' role="img" aria-label="looin labs"', '');
+  // olv.is 로고: 회사 사이트와 같은 Bodoni Moda 글자를 윤곽선으로 뽑음(글꼴 파일을 안 기다리게). 점은 민트
+  const LOGO = `viewBox="6 -4 449 160" fill="currentColor"`, LETTERS = `
+    <path style="--i:0" d="M55.3 152Q41.2 152 31 145.4Q20.7 138.8 15.1 127.9Q9.5 117 9.5 104Q9.5 91 15.1 80.1Q20.7 69.2 31 62.6Q41.2 56 55.3 56Q69.4 56 79.7 62.6Q90 69.2 95.6 80.1Q101.1 91 101.1 104Q101.1 117 95.6 127.9Q90 138.8 79.7 145.4Q69.4 152 55.3 152ZM55.3 151.6Q63.5 151.6 68.5 146.9Q73.4 142.2 75.9 134.8Q78.4 127.5 79.2 119.2Q80.1 111 80.1 104Q80.1 96.9 79.2 88.7Q78.4 80.5 75.9 73.2Q73.4 65.8 68.5 61.1Q63.5 56.4 55.3 56.4Q47.1 56.4 42.2 61.1Q37.2 65.8 34.7 73.2Q32.2 80.5 31.4 88.7Q30.5 96.9 30.5 104Q30.5 111 31.4 119.2Q32.2 127.5 34.7 134.8Q37.2 142.2 42.2 146.9Q47.1 151.6 55.3 151.6Z"/>
+    <path style="--i:1" d="M148.8 0V149.6H164.8V150H114.8V149.6H130.9V0.4H114.8V0Z"/>
+    <path style="--i:2" d="M275.3 58V58.4H260.3L221.5 152H221.2L182.8 58.4H171.5V58H219.8V58.4H202.7L230.1 129.6L259.7 58.4H240.6V58Z"/>
+    <path class="dot" style="--i:3" d="M297.7 152Q294.4 152 291.7 150.4Q289 148.8 287.4 146.1Q285.7 143.3 285.7 140Q285.7 136.7 287.4 133.9Q289 131.2 291.7 129.6Q294.4 127.9 297.7 127.9Q301 127.9 303.8 129.6Q306.5 131.2 308.1 133.9Q309.7 136.7 309.7 140Q309.7 143.3 308.1 146.1Q306.5 148.8 303.8 150.4Q301 152 297.7 152Z"/>
+    <path style="--i:4" d="M344.1 22Q339.2 22 335.7 18.4Q332.1 14.9 332.1 10Q332.1 5 335.7 1.5Q339.2 -2 344.1 -2Q349.1 -2 352.6 1.5Q356.1 5 356.1 10Q356.1 14.9 352.6 18.5Q349.1 22 344.1 22ZM353 58V149.6H365V150H323V149.6H335V58.4H323V58Z"/>
+    <path style="--i:5" d="M380.8 152V124H381.2Q381.4 131.5 386.4 137.8Q391.3 144 399.1 147.7Q406.9 151.4 415.6 151.4Q421.6 151.4 427.2 149.6Q432.9 147.8 436.6 143.7Q440.2 139.5 440.2 132.4Q440.2 126 436.1 122.4Q432 118.8 425.5 116.5Q419 114.3 411.7 112.2Q404.4 110 397.9 106.8Q391.4 103.5 387.3 97.9Q383.2 92.3 383.2 83Q383.2 76.6 386.2 70.4Q389.3 64.3 395.5 60.2Q401.7 56.2 411.2 56.2Q418.5 56.2 424.5 58.6Q430.5 61 434.8 64.9L443.8 56H444.2V84H443.8Q443.8 77.5 439.6 71.2Q435.4 64.9 428.1 60.7Q420.8 56.6 411.4 56.6Q405.6 56.6 401 58.3Q396.3 60.1 393.6 63.5Q390.8 66.9 390.8 71.8Q390.8 77.8 395.2 81.4Q399.5 85 406.4 87.5Q413.2 90 420.9 92.3Q428.5 94.7 435.4 98.1Q442.2 101.6 446.6 107.1Q450.9 112.7 450.9 121.6Q450.9 130.5 446.4 137.3Q441.9 144.2 434.2 148.1Q426.4 152 416.7 152Q409.1 152 402.4 149.5Q395.7 147 390.7 142.7L381.2 152Z"/>`;
+  // 인트로: 회사 사이트 첫 장면처럼 물결이 가라앉으며 글자가 맺힘
+  const MARK = `<svg class="mark" ${LOGO} role="img" aria-label="olv.is">
+    <filter id="lsRipple" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="150;0" dur="1.9s" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/></feDisplacementMap></filter>
+    <g class="wave" filter="url(#lsRipple)">${LETTERS}</g></svg>`;
+  const PRINT = `<svg ${LOGO}>${LETTERS}</svg>`; // 캐노피에 인쇄된 로고(가는 획은 scene.css가 살짝 굵게)
 
   /* 도시가 살아 있게(그림 위 얇은 층들, 좌표는 무대 %): 바람에 흐르는 구름·안개, 꺼졌다 켜지는 창, 창 안을 지나가는 사람, 골목의 차 불빛.
      위치는 그림에서 뽑음(창=가까운 탑의 작은 불빛, 방=큰 불 켜진 창, 길=구름 아래 도로) */
@@ -71,7 +72,7 @@
     <a class="mk-spot" href="#vault/IT" aria-label="IT" style="left:66.3%;top:55%;width:7.2%;height:42%"></a>
     <a class="mk-spot mk-courier" href="#briefing" aria-label="Morning Brief"><img class="body" src="${S}s4.webp" alt=""></a>
     <div class="mk-print" aria-hidden="true">${PRINT}</div>
-    <a class="mk-canopy" href="https://looinlabs.com" aria-label="looin labs (company site)"></a>
+    <a class="mk-canopy" href="https://olv.is" aria-label="olv.is (company site)"></a>
     <a class="mk-ship" href="#study" aria-label="Airship — unlock and enter the study"></a>
   </div>
 </div>
@@ -250,14 +251,14 @@
     intro.classList.add('on');
     const mark = intro.querySelector('.mark');
     let done = false;
-    const fly = () => { // 로고가 캐노피 인쇄 자리(.mk-print: 무대 기준 위치·폭·9° 기울기)로 날아가 그대로 인쇄가 됨
+    const fly = () => { // 로고가 캐노피 인쇄 자리(.mk-print: 무대 기준 위치·폭·13° 기울기)로 날아가 그대로 인쇄가 됨
       if (done) return; done = true;
       const a = mark.getBoundingClientRect(), st = scene.querySelector('.mk-stage').getBoundingClientRect();
-      const bx = st.left + .49315 * st.width, by = st.top + .3268 * st.height, bw = .01468 * st.width;
+      const bx = st.left + .4953 * st.width, by = st.top + .3204 * st.height, bw = .014 * st.width;
       intro.classList.add('leaving');
       mark.style.color = ink;
-      const labs = mark.querySelector('.labs'); labs.style.animation = 'none'; labs.style.transition = 'opacity .4s'; labs.style.opacity = '0'; // 캐노피 인쇄엔 LABS 줄이 없음
-      mark.style.transform = `translate(${bx - a.left}px, ${by - a.top}px) rotate(9deg) scale(${bw / a.width})`;
+      mark.querySelector('.wave').removeAttribute('filter'); // 건너뛰어도 또렷한 로고로 날아감
+      mark.style.transform = `translate(${bx - a.left}px, ${by - a.top}px) rotate(13deg) scale(${bw / a.width})`;
       setTimeout(() => { land(true); mark.style.transition = 'opacity .35s'; mark.style.opacity = '0'; }, 900);
       setTimeout(() => intro.classList.remove('on'), 1300);
     };
